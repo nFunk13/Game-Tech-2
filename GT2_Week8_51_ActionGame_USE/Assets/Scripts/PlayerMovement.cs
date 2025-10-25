@@ -27,12 +27,20 @@ public class playerMovement : MonoBehaviour
     [SerializeField] public float jumpSpeed = 10f;
     [SerializeField] bool shouldJump = false;
 
+    //Dashing
+    [SerializeField] private bool canDash = true;
+    [SerializeField] private bool shouldDash = false;
+    [SerializeField] private float dashSpeed = 10f;
+    private float dashCooldown = 5f;
+    [SerializeField] private float dashTimer = 0f;
+
 
     private void Awake()
     {
         playerControls = new PlayerControls();
         playerControls.Player.Move.performed += ctx => movement = ctx.ReadValue<Vector2>();
         playerControls.Player.Jump.performed += emty => OnJump();
+        playerControls.Player.Dash.performed += emty => CheckDash();
     }
 
     void OnJump()
@@ -68,6 +76,7 @@ public class playerMovement : MonoBehaviour
     {
         RotatePlayer();
         CheckGround();
+        OnDash();
     }
 
     void CheckGround()
@@ -79,6 +88,9 @@ public class playerMovement : MonoBehaviour
     {
         Move();
         CheckJump();
+        ResetDash();
+        Debug.Log(dashTimer);
+        Debug.Log(dashCooldown);
     }
 
     void Move()
@@ -105,6 +117,41 @@ public class playerMovement : MonoBehaviour
         {
             playerObject.forward = Vector3.Slerp(playerObject.forward, inputDirection.normalized, rotationSpeed * Time.deltaTime);
         }
+    }
+
+    private void OnDash()
+    {
+        if (isGrounded)
+        {
+            shouldDash = true;
+        }
+    }
+
+    private void CheckDash()
+    {
+        if(shouldDash && canDash)
+        {
+            Dash();
+        }
+    }
+
+    private void Dash()
+    {
+        if (canDash && shouldDash)
+        {
+            canDash = false;
+            rb.AddForce(playerObject.forward * dashSpeed, ForceMode.Force);
+            dashTimer = 0f;
+        }
+    }
+
+    private void ResetDash()
+    {
+        while (dashTimer < dashCooldown)
+        {
+            dashTimer += Time.deltaTime;
+        }
+        canDash = true;
     }
 
     private void OnEnable()
