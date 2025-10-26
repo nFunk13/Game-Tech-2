@@ -28,11 +28,15 @@ public class playerMovement : MonoBehaviour
     [SerializeField] bool shouldJump = false;
 
     //Dashing
-    [SerializeField] private bool canDash = true;
+    [SerializeField] private bool canDash = false;
     [SerializeField] private bool shouldDash = false;
     [SerializeField] private float dashSpeed = 10f;
     private float dashCooldown = 5f;
     [SerializeField] private float dashTimer = 0f;
+
+    //Wall Jumping
+    [SerializeField] private bool wallJump = false;
+    [SerializeField] private bool ableToWallJump = false;
 
 
     private void Awake()
@@ -40,6 +44,7 @@ public class playerMovement : MonoBehaviour
         playerControls = new PlayerControls();
         playerControls.Player.Move.performed += ctx => movement = ctx.ReadValue<Vector2>();
         playerControls.Player.Jump.performed += emty => OnJump();
+        //playerControls.Player.WallJump.performed += emty => wallJumping();
         playerControls.Player.Dash.performed += emty => CheckDash();
     }
 
@@ -77,6 +82,11 @@ public class playerMovement : MonoBehaviour
         RotatePlayer();
         CheckGround();
         OnDash();
+
+        if (isGrounded)
+        {
+            canDash = true;
+        }
     }
 
     void CheckGround()
@@ -89,8 +99,7 @@ public class playerMovement : MonoBehaviour
         Move();
         CheckJump();
         ResetDash();
-        Debug.Log(dashTimer);
-        Debug.Log(dashCooldown);
+        wallJumping();
     }
 
     void Move()
@@ -140,7 +149,8 @@ public class playerMovement : MonoBehaviour
         if (canDash && shouldDash)
         {
             canDash = false;
-            rb.AddForce(playerObject.forward * dashSpeed, ForceMode.Force);
+            shouldDash = false;
+            rb.AddForce(mainCamera.forward * dashSpeed, ForceMode.Force);
             dashTimer = 0f;
         }
     }
@@ -152,6 +162,21 @@ public class playerMovement : MonoBehaviour
             dashTimer += Time.deltaTime;
         }
         canDash = true;
+    }
+
+    public void canWallJump(bool wallJumpStatus)
+    {
+        wallJump = wallJumpStatus;
+    }
+
+    public void wallJumping()
+    {
+        if (wallJump && ableToWallJump)
+        {
+            wallJump = false;
+            ableToWallJump = false;
+            rb.AddForce(playerObject.forward * 500, ForceMode.Impulse);
+        }
     }
 
     private void OnEnable()
