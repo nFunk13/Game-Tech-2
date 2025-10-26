@@ -26,6 +26,7 @@ public class playerMovement : MonoBehaviour
     [SerializeField] LayerMask groundLayer;
     [SerializeField] public float jumpSpeed = 10f;
     [SerializeField] bool shouldJump = false;
+    [SerializeField] private int jumpCounter = 0;
 
     //Dashing
     [SerializeField] private bool canDash = false;
@@ -50,7 +51,7 @@ public class playerMovement : MonoBehaviour
 
     void OnJump()
     {
-        if (isGrounded)
+        if (isGrounded || jumpCounter < 2)
         {
             shouldJump = true;
         }
@@ -58,8 +59,12 @@ public class playerMovement : MonoBehaviour
 
     void CheckJump()
     {
-        if (shouldJump && isGrounded)
+        if (shouldJump && (isGrounded || jumpCounter < 2))
         {
+            if (jumpCounter < 2)
+            {
+                shouldJump = true;
+            }
             Jump();
         }
     }
@@ -68,6 +73,7 @@ public class playerMovement : MonoBehaviour
     {
         shouldJump = false;
         rb.AddForce(Vector3.up * jumpSpeed, ForceMode.Impulse);
+        jumpCounter++;
     }
 
     private void Start()
