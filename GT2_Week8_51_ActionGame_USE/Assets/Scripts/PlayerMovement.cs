@@ -92,6 +92,7 @@ public class playerMovement : MonoBehaviour
         if (isGrounded)
         {
             canDash = true;
+            jumpCounter = 0;
         }
     }
 
@@ -116,7 +117,7 @@ public class playerMovement : MonoBehaviour
         }
         else
         {
-            rb.linearDamping = 0f;
+            rb.linearDamping = drag/2;
         }
         moveDirection = orientation.forward * movement.y + orientation.right * movement.x;
         rb.AddForce(moveDirection.normalized * moveSpeed, ForceMode.Force);
