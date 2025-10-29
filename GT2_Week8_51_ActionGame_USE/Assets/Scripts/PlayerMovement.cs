@@ -59,6 +59,7 @@ public class playerMovement : MonoBehaviour
 
     void CheckJump()
     {
+        if (wallJump)
         if (shouldJump && (isGrounded || jumpCounter < 2))
         {
             if (jumpCounter < 2)
