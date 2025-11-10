@@ -89,7 +89,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
-        Debug.Log(health);
         RotatePlayer();
         CheckGround();
         OnDash();

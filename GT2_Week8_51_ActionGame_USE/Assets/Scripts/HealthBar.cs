@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class HealthBar : MonoBehaviour
 {
-    [SerializeField] private float health;
-    [SerializeField] private float maxHealth;
+    private float health;
+    private float maxHealth;
     public float width;
     public float height;
 
