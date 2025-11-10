@@ -70,6 +70,8 @@ public class PauseMenu : MonoBehaviour
 
     public void SwitchToMainMenu()
     {
+        Time.timeScale = 1;
+        isPaused = false;
         SceneManager.LoadScene("MainMenu");
     }
 }
