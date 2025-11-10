@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -10,7 +11,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private bool isPaused;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         playerControls = new PlayerControls();
         playerControls.Player.PauseMenu.performed += emty => Pause();
@@ -49,14 +50,25 @@ public class PauseMenu : MonoBehaviour
 
     void ActivationMenu()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
         Time.timeScale = 0;
         pauseMenu.SetActive(true);
     }
 
-    void DeactivationMenu()
+    public void DeactivationMenu()
     {
-        Time.timeScale = 0;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+
+        Time.timeScale = 1;
         pauseMenu.SetActive(false);
         isPaused = false;
+    }
+
+    public void SwitchToMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 }
