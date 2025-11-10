@@ -16,6 +16,7 @@ public class PauseMenu : MonoBehaviour
         playerControls = new PlayerControls();
         playerControls.Player.PauseMenu.performed += emty => Pause();
         pauseMenu.SetActive(false);
+        isPaused = false;
     }
 
     // Update is called once per frame
