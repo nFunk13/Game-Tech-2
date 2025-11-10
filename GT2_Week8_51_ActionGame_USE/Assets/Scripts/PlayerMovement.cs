@@ -2,7 +2,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Splines.Interpolators;
 
-public class playerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     PlayerControls playerControls;
@@ -39,13 +39,16 @@ public class playerMovement : MonoBehaviour
     [SerializeField] private bool wallJump = false;
     [SerializeField] private bool ableToWallJump = false;
 
+    // Health
+    private float maxHealth = 2;
+    private float health = 2;
+
 
     private void Awake()
     {
         playerControls = new PlayerControls();
         playerControls.Player.Move.performed += ctx => movement = ctx.ReadValue<Vector2>();
         playerControls.Player.Jump.performed += emty => OnJump();
-        //playerControls.Player.WallJump.performed += emty => wallJumping();
         playerControls.Player.Dash.performed += emty => CheckDash();
     }
 
@@ -81,10 +84,12 @@ public class playerMovement : MonoBehaviour
         rb.freezeRotation = true;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        health = maxHealth;
     }
 
     private void Update()
     {
+        Debug.Log(health);
         RotatePlayer();
         CheckGround();
         OnDash();
@@ -184,6 +189,21 @@ public class playerMovement : MonoBehaviour
             ableToWallJump = false;
             rb.AddForce(playerObject.forward * 500, ForceMode.Impulse);
         }
+    }
+
+    public float getMaxHealth()
+    {
+        return maxHealth;
+    }
+
+    public float getHealth()
+    {
+        return health;
+    }
+
+    public void decreaseHealth(float decreaseValue)
+    {
+        health -= decreaseValue;
     }
 
     private void OnEnable()
