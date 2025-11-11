@@ -19,4 +19,9 @@ public class MainMenu : MonoBehaviour
         Application.Quit();
         Debug.Log("QUITTING GAME");
     }
+
+    public void LoadMainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+    }
 }

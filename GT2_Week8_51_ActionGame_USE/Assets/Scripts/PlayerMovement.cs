@@ -68,7 +68,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (timer.getRemainingTime() <= 0)
         {
-            SceneManager.LoadScene("MainMenu");
+            SceneManager.LoadScene("WinScene");
         }
     }
 
@@ -224,7 +224,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (health <= 0)
         {
-            SceneManager.LoadScene("MainMenu");
+            SceneManager.LoadScene("LoseScene");
         }
     }
 
