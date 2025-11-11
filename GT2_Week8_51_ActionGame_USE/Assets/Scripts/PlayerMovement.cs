@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Splines.Interpolators;
 
 public class PlayerMovement : MonoBehaviour
@@ -98,6 +99,8 @@ public class PlayerMovement : MonoBehaviour
             canDash = true;
             jumpCounter = 0;
         }
+
+        LoseGame();
     }
 
     void CheckGround()
@@ -203,6 +206,14 @@ public class PlayerMovement : MonoBehaviour
     public void decreaseHealth(float decreaseValue)
     {
         health -= decreaseValue;
+    }
+
+    private void LoseGame()
+    {
+        if (health <= 0)
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
     }
 
     private void OnEnable()
