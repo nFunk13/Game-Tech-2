@@ -44,6 +44,9 @@ public class PlayerMovement : MonoBehaviour
     private float maxHealth = 2;
     private float health = 2;
 
+    // Timer
+    [SerializeField] Timer timer;
+
 
     private void Awake()
     {
@@ -58,6 +61,14 @@ public class PlayerMovement : MonoBehaviour
         if (isGrounded || jumpCounter < 2)
         {
             shouldJump = true;
+        }
+    }
+
+    private void WinCheck()
+    {
+        if (timer.getRemainingTime() <= 0)
+        {
+            SceneManager.LoadScene("MainMenu");
         }
     }
 
@@ -101,6 +112,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         LoseGame();
+        WinCheck();
     }
 
     void CheckGround()
