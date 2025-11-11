@@ -10,6 +10,7 @@ public class TimelineTrigger : MonoBehaviour
     [SerializeField] private GameObject redLightOne;
     [SerializeField] private GameObject redLightTwo;
     [SerializeField] private GameObject redLightThree;
+    [SerializeField] private GameObject redLightFour;
     [SerializeField] private GameObject yellowAreaLight;
 
     private void OnTriggerEnter(Collider other)
@@ -20,6 +21,7 @@ public class TimelineTrigger : MonoBehaviour
             redLightOne.SetActive(true);
             redLightTwo.SetActive(true);
             redLightThree.SetActive(true);
+            redLightFour.SetActive(true);
             yellowAreaLight.SetActive(false);
             pd.Play();
             player.GetComponent<PlayerMovement>().enabled = false;
