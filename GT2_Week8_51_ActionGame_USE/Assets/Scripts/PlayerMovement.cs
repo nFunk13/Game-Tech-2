@@ -47,6 +47,11 @@ public class PlayerMovement : MonoBehaviour
     // Timer
     [SerializeField] Timer timer;
 
+    // SFX
+    private AudioSource audioSource;
+    [SerializeField] private AudioClip jumpSoundEffect;
+    [SerializeField] private AudioClip damageSoundEffect;
+    [SerializeField] private AudioClip dashSoundEffect;
 
     private void Awake()
     {
@@ -54,6 +59,7 @@ public class PlayerMovement : MonoBehaviour
         playerControls.Player.Move.performed += ctx => movement = ctx.ReadValue<Vector2>();
         playerControls.Player.Jump.performed += emty => OnJump();
         playerControls.Player.Dash.performed += emty => CheckDash();
+        audioSource = GetComponent<AudioSource>();
     }
 
     void OnJump()
@@ -74,18 +80,16 @@ public class PlayerMovement : MonoBehaviour
 
     void CheckJump()
     {
-        if (shouldJump && (isGrounded || jumpCounter < 2))
+        if (shouldJump && isGrounded)
         {
-            if (jumpCounter < 2)
-            {
-                shouldJump = true;
-            }
             Jump();
         }
     }
 
     void Jump()
     {
+        audioSource.clip = jumpSoundEffect;
+        audioSource.Play();
         shouldJump = false;
         rb.AddForce(Vector3.up * jumpSpeed, ForceMode.Impulse);
         jumpCounter++;
@@ -174,6 +178,8 @@ public class PlayerMovement : MonoBehaviour
     {
         if (canDash && shouldDash)
         {
+            audioSource.clip = dashSoundEffect;
+            audioSource.Play();
             canDash = false;
             shouldDash = false;
             rb.AddForce(mainCamera.forward * dashSpeed, ForceMode.Force);
@@ -217,6 +223,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void decreaseHealth(float decreaseValue)
     {
+        audioSource.clip = damageSoundEffect;
+        audioSource.Play();
         health -= decreaseValue;
     }
 
