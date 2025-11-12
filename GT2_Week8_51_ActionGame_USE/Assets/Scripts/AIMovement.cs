@@ -9,6 +9,7 @@ public class AIMovement : MonoBehaviour
     [SerializeField] PlayerMovement playerMovement;
     private bool canMove = true;
 
+    // Stops the AI from moving when it touches the player
     IEnumerator stopMove()
     {
         yield return new WaitForSeconds(3.0f);
@@ -18,14 +19,17 @@ public class AIMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // Checks if the AI can move
         if (canMove)
         {
+            // Sets the destination to the player's current position
             agent.SetDestination(activeTarget.position);
         }
     }
 
     private void OnCollisionEnter(Collision collision)
     {
+        // Damages the player when the AI collides with the player
         if (collision.gameObject.tag == "Player")
         {
             playerMovement.decreaseHealth(1.0f);

@@ -13,6 +13,7 @@ public class TimelineTrigger : MonoBehaviour
     [SerializeField] private GameObject redLightFour;
     [SerializeField] private GameObject yellowAreaLight;
 
+    // When the player enters the box collider, the timeline cutscene is played
     private void OnTriggerEnter(Collider other)
     {
         if (!isOpen)
