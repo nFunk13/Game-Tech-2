@@ -6,11 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: d60a7fe02673d0b45aa1c69faa18fb96
+  - enabled: 1
+    path: Assets/Scenes/ControlsMenu.unity
+    guid: 193e946de46c31e41ba47d3235e78c6e
+  - enabled: 1
     path: Assets/Scenes/MainLevelScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/MainMenu.unity
-    guid: d60a7fe02673d0b45aa1c69faa18fb96
+    path: Assets/Scenes/WinScene.unity
+    guid: e7692a795ed461b41adc30d77a0d51db
+  - enabled: 1
+    path: Assets/Scenes/LoseScene.unity
+    guid: af508e475dfc2b1488e53e0b5e3118ba
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
